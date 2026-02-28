@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* 
+  Tailwind 4 configuration via @theme
+*/
+@theme {
+  --color-galaxy-900: #020617;
+  --color-galaxy-800: #0f172a;
+  --color-galaxy-700: #1e293b;
+  --color-galaxy-accent-teal: #2dd4bf;
+  --color-galaxy-accent-purple: #a855f7;
+  --color-galaxy-accent-pink: #ec4899;
+  --color-galaxy-accent-blue: #3b82f6;
+
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+  --animate-scan: scan 10s linear infinite;
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+  }
+  @keyframes shooting-star {
+    0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 0; }
+    5% { opacity: 1; }
+    15% { transform: translateX(500px) translateY(500px) rotate(-45deg); opacity: 0; }
+    100% { transform: translateX(500px) translateY(500px) rotate(-45deg); opacity: 0; }
+  }
+}
+
+/* 
+  Standard CSS fallback to ensure background and base colors load 
+  regardless of Tailwind processing.
+*/
+:root {
+  --bg-galaxy: #020617;
+  --text-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-galaxy);
+  color: var(--text-white);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Hide Scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Scrollbar for modern look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-galaxy-900 text-white min-h-screen selection:bg-galaxy-accent-teal/30 selection:text-white font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black tracking-tighter;
+  }
+}
+
+@layer components {
+  .galaxy-glow-teal {
+    box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);
+  }
+  
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl;
+  }
+}
+
+/* Star background animation */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  filter: blur(0.5px);
+}
